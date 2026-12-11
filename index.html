@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Central de Aplicações</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <!-- A página carrega os scripts nesta ordem. A inicialização usa as funções dos arquivos anteriores. -->
+    <script src="assets/js/atalhos.js" defer></script>
+    <script src="assets/js/armazenamento-comunicados.js" defer></script>
+    <script src="assets/js/anexos-comunicados.js" defer></script>
+    <script src="assets/js/carrossel.js" defer></script>
+    <script src="assets/js/editor-comunicados.js" defer></script>
+    <script src="assets/js/inicializacao.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="largura-pagina cabecalho-conteudo">
+        <h1>Central de Aplicações</h1>
+      </div>
+    </header>
+
+    <main class="largura-pagina pagina">
+      <noscript
+        ><p class="mensagem">
+          Ative o JavaScript para usar a Central de Aplicações.
+        </p></noscript
+      >
+
+      <!-- Para ajustar os atalhos, edite a lista no início de assets/js/atalhos.js. -->
+      <nav class="painel-atalhos" aria-labelledby="titulo-atalhos">
+        <h2 id="titulo-atalhos">Acesso aos sistemas</h2>
+        <ul class="grade-atalhos" id="grade-atalhos"></ul>
+        <p class="status-atalho" id="status-atalho" role="status"></p>
+      </nav>
+
+      <div class="area-comunicado">
+        <section
+          class="comunicado sem-comunicados"
+          id="painel-comunicados"
+          aria-labelledby="titulo-comunicados"
+        >
+          <header class="cabecalho-comunicados">
+            <h2 class="rotulo-comunicado" id="titulo-comunicados">
+              Comunicados
+            </h2>
+            <button type="button" class="botao" id="abrir-comunicados" hidden>
+              Editar
+            </button>
+          </header>
+          <div class="paginas-comunicado" id="paginas-comunicado">
+            <article
+              class="slide-comunicado"
+              id="slide-comunicado"
+              aria-live="off"
+            >
+              <div class="conteudo-comunicado" id="conteudo-comunicado">
+                <h3 id="titulo-slide">Bem-vindo à Central de Aplicações</h3>
+                <p id="texto-slide">Nenhum comunicado ativo no momento.</p>
+                <ul
+                  class="anexos-comunicado"
+                  id="anexos-slide"
+                  aria-label="Anexos"
+                  hidden
+                ></ul>
+              </div>
+            </article>
+          </div>
+          <div class="carrossel-controles" id="carrossel-controles" hidden>
+            <button
+              type="button"
+              class="botao"
+              id="comunicado-anterior"
+              aria-label="Página anterior"
+            >
+              ‹
+            </button>
+            <span id="posicao-comunicado"></span>
+            <button
+              type="button"
+              class="botao"
+              id="comunicado-seguinte"
+              aria-label="Próxima página"
+            >
+              ›
+            </button>
+            <button type="button" class="botao" id="pausar-comunicados">
+              Pausar
+            </button>
+          </div>
+        </section>
+      </div>
+      <p class="mensagem" id="status-portal" role="status"></p>
+    </main>
+
+    <dialog id="comunicados-dialog" aria-labelledby="titulo-editor">
+      <header class="cabecalho-dialogo">
+        <h2 id="titulo-editor">Editar comunicados</h2>
+        <button type="button" class="botao" data-fechar>Fechar</button>
+      </header>
+      <p class="ajuda">Os comunicados ficam salvos neste navegador.</p>
+      <div id="conteudo-editor" hidden>
+        <label
+          >Selecionar comunicado<select id="selecionar-comunicado"></select
+        ></label>
+        <form class="formulario" id="comunicado-form">
+          <fieldset class="formulario">
+            <label
+              >Título<input name="titulo" maxlength="120" required
+            /></label>
+            <label
+              >Texto<textarea
+                name="texto"
+                rows="5"
+                maxlength="12000"
+                aria-describedby="ajuda-anexos"
+              ></textarea>
+            </label>
+            <label
+              >Adicionar arquivos<input
+                type="file"
+                id="arquivos-comunicado"
+                multiple
+                aria-describedby="ajuda-anexos"
+            /></label>
+            <p class="ajuda" id="ajuda-anexos">
+              Cole imagens ou arquivos no campo de texto ou selecione anexos.
+              Até 5 MB por arquivo e 20 MB por comunicado.
+            </p>
+            <ul
+              class="editor-anexos"
+              id="editor-anexos"
+              aria-label="Anexos do comunicado"
+              hidden
+            ></ul>
+            <label
+              >Exibir até
+              <span class="ajuda"
+                >Horário de Brasília. Deixe vazio para exibir sem prazo.</span
+              ><input name="expira" type="datetime-local"
+            /></label>
+            <div class="acoes-formulario">
+              <button
+                type="submit"
+                class="botao primario"
+                id="salvar-comunicado"
+              >
+                Salvar comunicado
+              </button>
+              <button
+                type="button"
+                class="botao perigo"
+                id="excluir-comunicado"
+                hidden
+              >
+                Excluir comunicado
+              </button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <p class="mensagem" id="status-editor" role="status"></p>
+    </dialog>
+
+    <!-- Estrutura interna de cada botão. O JavaScript preenche a imagem e o nome. -->
+    <template id="modelo-atalho">
+      <span class="imagem-atalho" aria-hidden="true"></span>
+      <span class="nome-atalho"></span>
+    </template>
+  </body>
+</html>

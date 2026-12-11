@@ -1,0 +1,681 @@
+/* CORES DO PORTAL. Altere estas variáveis para ajustar o azul, os fundos e as bordas. */
+:root {
+  color-scheme: light;
+  --azul: #006fa1;
+  --azul-vivo: #0089c6;
+  --azul-claro: #e7f4fb;
+  --fundo: #eff2f5;
+  --superficie: #ffffff;
+  --borda: #dbe3eb;
+  --texto: #162433;
+  --texto-suave: #506378;
+  --sombra: 0 2px 4px rgb(18 41 62 / 5%), 0 8px 22px rgb(18 41 62 / 5%);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--texto);
+  background-color: var(--fundo);
+  overflow: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.largura-pagina {
+  width: min(100% - 40px, 1180px);
+  margin-inline: auto;
+}
+
+.cabecalho {
+  background: var(--superficie);
+  border-top: 3px solid var(--azul-vivo);
+  border-bottom: 1px solid var(--borda);
+  box-shadow: 0 2px 6px rgb(18 41 62 / 5%);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  min-height: clamp(40px, 8dvh, 68px);
+  padding-block: clamp(5px, 1.6dvh, 12px);
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.pagina {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.6dvh, 16px);
+  padding-block: clamp(6px, 1.8dvh, 20px);
+}
+
+/* ATALHOS DO TOPO. Ajuste aqui o espaçamento e a largura mínima dos botões. */
+.painel-atalhos {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  max-height: 36dvh;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+}
+
+.painel-atalhos h2 {
+  margin: 0;
+  padding: clamp(5px, 1.5dvh, 12px) 16px;
+  border-inline-start: 4px solid var(--azul-vivo);
+  border-bottom: 1px solid #cfe3ef;
+  background: var(--azul-claro);
+  color: var(--azul);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.grade-atalhos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  min-height: 0;
+  gap: clamp(4px, 1.4dvh, 12px);
+  margin: 0;
+  padding: clamp(6px, 1.6dvh, 14px);
+  overflow: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.atalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1dvh, 9px);
+  width: 100%;
+  height: 100%;
+  min-height: clamp(49px, 12dvh, 103px);
+  padding: clamp(4px, 1dvh, 12px) 6px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.atalho:hover {
+  border-color: var(--azul-vivo);
+  background: #f5fbfe;
+  color: var(--azul);
+}
+
+.atalho:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.imagem-atalho {
+  display: grid;
+  width: clamp(28px, 5.5dvh, 40px);
+  height: clamp(28px, 5.5dvh, 40px);
+  place-items: center;
+  border-radius: 9px;
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+
+.imagem-atalho img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.nome-atalho {
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.status-atalho {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.status-atalho:not(:empty) {
+  padding: clamp(3px, 1dvh, 10px) 16px;
+}
+
+/* COMUNICADOS. O conteúdo é publicado pelo editor da central. */
+.area-comunicado {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+}
+
+.comunicado {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3px, 1.2dvh, 12px);
+  width: min(100%, 920px);
+  height: 100%;
+  min-height: 0;
+  padding: clamp(5px, 1.8dvh, 20px) clamp(10px, 3vw, 32px);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--azul-vivo);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f4faff, var(--superficie) 70%);
+  box-shadow: var(--sombra);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.rotulo-comunicado {
+  margin: 0;
+  color: var(--azul);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.cabecalho-comunicados {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.paginas-comunicado {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  perspective: 1100px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.slide-comunicado {
+  height: 100%;
+  overflow: clip;
+}
+
+/* O conteúdo que passa da área visível continua na coluna seguinte do carrossel. */
+.conteudo-comunicado {
+  height: 100%;
+  columns: 1;
+  column-gap: 0;
+  column-fill: auto;
+  transform: translateX(calc(-100% * var(--parte-comunicado, 0)));
+}
+
+.medindo-comunicado {
+  height: auto;
+}
+
+.medindo-comunicado .imagem-comunicado {
+  display: none;
+}
+
+.pagina-anterior {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  border-radius: 8px;
+  background: var(--superficie);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.slide-comunicado h3 {
+  margin: 4px 0 6px;
+  font-size: clamp(1.15rem, min(4vw, 5dvh), 2.1rem);
+  line-height: 1.2;
+  break-inside: avoid;
+}
+
+.comunicado p {
+  margin: 0;
+  color: var(--texto-suave);
+  line-height: 1.45;
+  orphans: 1;
+  widows: 1;
+  white-space: pre-wrap;
+}
+
+.imagem-comunicado {
+  display: block;
+  width: 100%;
+  height: var(--altura-imagem, max(24px, min(65cqh, calc(100cqh - 96px))));
+  object-fit: scale-down;
+  border-radius: 8px;
+}
+
+.anexos-comunicado,
+.editor-anexos {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.editor-anexos {
+  display: grid;
+  gap: 10px;
+}
+
+.anexos-comunicado li {
+  break-inside: avoid;
+  padding-block: 3px;
+}
+
+.anexos-comunicado a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--azul);
+  font-size: 0.875rem;
+}
+
+.carrossel-controles {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 10px);
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.carrossel-controles[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+
+/* O painel vazio ocupa apenas a altura da mensagem e do botão Editar. */
+.comunicado.sem-comunicados {
+  align-self: start;
+  height: auto;
+}
+
+.sem-comunicados .paginas-comunicado {
+  flex: none;
+  container-type: normal;
+}
+
+.sem-comunicados .slide-comunicado,
+.sem-comunicados .conteudo-comunicado {
+  height: auto;
+}
+
+.sem-comunicados .carrossel-controles[hidden] {
+  display: none !important;
+}
+
+.carrossel-controles .botao[aria-label] {
+  min-width: 36px;
+  padding: 4px 10px;
+  font-size: 1.2rem;
+}
+
+/* EDITOR DE COMUNICADOS */
+dialog {
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--azul-vivo);
+  border-radius: 12px;
+  color: var(--texto);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.cabecalho-dialogo h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.botao {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #bacad8;
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--azul);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--azul-claro);
+}
+
+.botao.primario {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: #fff;
+}
+
+.botao.primario:hover {
+  background: #005b86;
+}
+
+.botao.perigo {
+  color: #a1252c;
+}
+
+.botao:disabled,
+[inert] .botao {
+  opacity: 0.65;
+}
+
+.botao:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+dialog {
+  width: min(100% - 28px, 660px);
+  max-height: calc(100% - 36px);
+  padding: clamp(16px, 4vw, 24px);
+}
+
+dialog::backdrop {
+  background: rgb(25 43 61 / 45%);
+}
+
+.cabecalho-dialogo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.formulario {
+  display: grid;
+  gap: 12px;
+}
+
+dialog form {
+  margin-top: 14px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 9px;
+  border: 1px solid #bacad8;
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 400;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.ajuda,
+.mensagem {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.mensagem:not(:empty) {
+  margin-top: 12px;
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editor-anexos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.editor-anexos img {
+  width: 50px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.editor-anexos .botao {
+  margin-inline-start: auto;
+}
+
+/* ÍCONES PADRÃO. O campo icone de cada botão seleciona um dos desenhos abaixo. */
+.icone {
+  position: relative;
+  display: block;
+}
+
+.icone::before,
+.icone::after {
+  position: absolute;
+}
+
+.icone-ordens {
+  width: 17px;
+  height: 20px;
+  border: 2px solid;
+  border-radius: 4px;
+}
+
+.icone-ordens::before {
+  content: "";
+  inset: -4px 1px auto;
+  height: 6px;
+  border: 2px solid;
+  border-radius: 3px;
+  background: var(--azul-claro);
+}
+
+.icone-ordens::after {
+  content: "";
+  inset: 6px 3px auto;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 4px currentColor;
+}
+
+.icone-backups {
+  width: 21px;
+  height: 8px;
+  margin-bottom: 10px;
+  border: 2px solid;
+  border-radius: 3px;
+}
+
+.icone-backups::before {
+  content: "";
+  inset: 8px -2px auto;
+  height: 8px;
+  border: 2px solid;
+  border-radius: 3px;
+}
+
+.icone-backups::after {
+  content: "";
+  inset: 1px auto auto 3px;
+  width: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 10px currentColor;
+}
+
+.icone-chamados {
+  width: 22px;
+  height: 16px;
+  margin-bottom: 3px;
+  border: 2px solid;
+  border-radius: 5px;
+}
+
+.icone-chamados::before {
+  content: "";
+  bottom: -5px;
+  left: 3px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  background: var(--azul-claro);
+  transform: skewY(-35deg);
+}
+
+.icone-chamados::after {
+  content: "";
+  top: 5px;
+  left: 4px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    4px 0 currentColor,
+    8px 0 currentColor;
+}
+
+.icone-portal {
+  width: 19px;
+  height: 19px;
+}
+
+.icone-portal::before {
+  content: "";
+  inset: 0 auto auto 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow:
+    11px 0 currentColor,
+    0 11px currentColor,
+    11px 11px currentColor;
+}
+
+.icone-relatorios {
+  width: 23px;
+  height: 20px;
+  border-bottom: 2px solid;
+  border-radius: 1px;
+  background:
+    linear-gradient(currentColor, currentColor) 3px calc(100% - 2px) / 3px 6px,
+    linear-gradient(currentColor, currentColor) 10px calc(100% - 2px) / 3px 11px,
+    linear-gradient(currentColor, currentColor) 17px calc(100% - 2px) / 3px 15px;
+  background-repeat: no-repeat;
+}
+
+.icone-documentos {
+  width: 22px;
+  height: 14px;
+  margin-top: 4px;
+  border: 2px solid;
+  border-radius: 3px;
+}
+
+.icone-documentos::before {
+  content: "";
+  top: -6px;
+  left: -2px;
+  width: 11px;
+  height: 5px;
+  border: 2px solid;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+@media (max-width: 520px) {
+  .largura-pagina {
+    width: calc(100% - 24px);
+  }
+
+  .cabecalho h1 {
+    font-size: 1rem;
+  }
+
+  .grade-atalhos {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 84px), 1fr));
+  }
+}
+
+@media (max-height: 480px) {
+  .grade-atalhos {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(88px, 1fr);
+  }
+
+  .cabecalho-comunicados .botao,
+  .carrossel-controles .botao {
+    min-height: 29px;
+    padding-block: 3px;
+  }
+}
