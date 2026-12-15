@@ -1,8 +1,10 @@
-# Central de Aplicações
+# Application Center
 
-Página estática em HTML, CSS e JavaScript para reunir atalhos de sistemas web e exibir comunicados internos com anexos, prazo e carrossel.
+Static page in HTML, CSS and JavaScript for bringing together web system shortcuts and displaying internal announcements with attachments, deadlines and a carousel.
 
-Abra `index.html` no navegador e mantenha a estrutura de pastas ao copiar o projeto.
+**Problem solved:** internal system links and announcements were scattered — this page centralizes the shortcuts and notices in one place.
+
+Open `index.html` in the browser and keep the folder structure when copying the project.
 
 ```text
 index.html
@@ -15,26 +17,26 @@ assets/
 
 ## JavaScript
 
-| Arquivo em `assets/js/`        | Onde fazer manutenção                                                           |
-| ------------------------------ | ------------------------------------------------------------------------------- |
-| `atalhos.js`                   | Botões, ícones e endereços dos sistemas.                                        |
-| `carrossel.js`                 | Tempo entre avisos, duração da virada e paginação.                              |
-| `editor-comunicados.js`        | Formulário, prazos e ações de salvar e excluir.                                 |
-| `anexos-comunicados.js`        | Colar, selecionar ou remover arquivos, formatos de prévia e limites de tamanho. |
-| `armazenamento-comunicados.js` | Leitura e gravação dos avisos e anexos no IndexedDB.                            |
-| `inicializacao.js`             | Inicialização da página e atualização dos avisos ao voltar para a aba.          |
+| File in `assets/js/` | Where to maintain it |
+| --- | --- |
+| `atalhos.js` | Buttons, icons and system addresses. |
+| `carrossel.js` | Time between notices, transition duration and pagination. |
+| `editor-comunicados.js` | Form, deadlines and save and delete actions. |
+| `anexos-comunicados.js` | Paste, select or remove files, preview formats and size limits. |
+| `armazenamento-comunicados.js` | Reading and writing notices and attachments in IndexedDB. |
+| `inicializacao.js` | Page initialization and refreshing notices when returning to the tab. |
 
-O `index.html` carrega os arquivos com `defer`, na ordem indicada pelas tags `script`. A inicialização fica por último.
+`index.html` loads the files with `defer`, in the order indicated by the `script` tags. Initialization comes last.
 
-## Atalhos
+## Shortcuts
 
-Para adicionar um botão, copie um item da lista `aplicativos` no início de `assets/js/atalhos.js` e preencha o nome, o ícone e o link. A ordem da lista define a ordem dos botões. Para usar uma imagem própria, coloque o arquivo em `assets/img/` e preencha `imagem` com um caminho relativo ao HTML, como `assets/img/sistema.png`. O campo também aceita uma URL. Salve o arquivo e recarregue a página.
+To add a button, copy an item from the `aplicativos` list at the beginning of `assets/js/atalhos.js` and fill in the name, icon and link. The order of the list defines the order of the buttons. To use your own image, place the file in `assets/img/` and fill in `imagem` with a path relative to the HTML, such as `assets/img/sistema.png`. The field also accepts a URL. Save the file and reload the page.
 
-O arquivo `assets/css/styles.css` contém as cores e o layout. As variáveis de cor ficam no início do arquivo.
+The `assets/css/styles.css` file contains the colors and layout. The color variables are at the beginning of the file.
 
-## Comunicados
+## Announcements
 
-- Abra **Editar** para adicionar, alterar ou excluir avisos. Cole texto, imagens e arquivos no campo de texto ou selecione arquivos em **Adicionar arquivos**.
-- **Exibir até** usa o horário de Brasília. Deixe vazio para exibir sem prazo. Avisos expirados continuam disponíveis no editor.
-- Use os controles para navegar pelos avisos e suas partes ou pausar o avanço automático. Ajuste o intervalo no início de `assets/js/carrossel.js`.
-- Os comunicados e anexos ficam no armazenamento local do perfil de navegador em que foram salvos. Cada navegador mantém sua própria lista.
+- Open **Edit** to add, change or delete notices. Paste text, images and files into the text field or select files in **Add files**.
+- **Display until** uses Brasília time. Leave it empty to display with no deadline. Expired notices remain available in the editor.
+- Use the controls to navigate through the notices and their parts or pause automatic advancing. Adjust the interval at the beginning of `assets/js/carrossel.js`.
+- Announcements and attachments stay in the local storage of the browser profile where they were saved. Each browser keeps its own list.
